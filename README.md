@@ -2,7 +2,7 @@
 
 A tiny VR room where two (or more) headsets meet up and wave at each other. Works in the Meta Quest browser on Quest 1 and Quest 2, no app install, no server of our own.
 
-**Play:** https://zacheryfunch.github.io/vr-hello/
+**Play:** https://zacheryfunch.github.io/VRTestMulti/
 
 - Open the link in the **Quest browser** on each headset
 - Use the **same room code** on every headset (default `HOME`), pick a name and colour
