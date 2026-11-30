@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { joinRoom, selfId } from 'trystero'
+import QRCode from 'qrcode'
 
 // ---------- settings ----------
 const APP_ID = 'zacheryfunch-vr-hello-v1'
@@ -575,4 +576,22 @@ $('lookBtn').onclick = () => {
   connect(code)
 }
 $('menuBtn').onclick = () => { $('hud').hidden = true; $('menu').hidden = false }
+// ---------- "open it on a Quest": QR for a phone + Meta's send-to-headset link ----------
+const onQuest = /OculusBrowser|Quest/i.test(navigator.userAgent)
+function cleanCode() {
+  return ($('code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '') || 'HOME').slice(0, 6)
+}
+function updateShare() {
+  if (onQuest) return              // already on a headset: no need to send it there
+  const code = cleanCode()
+  const playUrl = location.origin + location.pathname + '?room=' + code
+  const launch = 'https://www.oculus.com/open_url/?url=' + encodeURIComponent(playUrl)
+  $('shareCode').textContent = code
+  $('sendBtn').href = launch
+  QRCode.toCanvas($('qr'), launch, { width: 220, margin: 0 }).catch(() => { $('qr').hidden = true })
+  $('share').hidden = false
+}
+updateShare()
+$('code').addEventListener('input', updateShare)
+
 $('name').addEventListener('change', () => { readMenu(); sendProfile(); updateStatus() })
